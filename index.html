@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0d1e1c" />
+  <title>Merry Christmas &amp; 2027 With You 🎄❤️</title>
+  <meta name="description" content="هدية كريسماس ورأس سنة 2027 — جواب حب، ذكريات 2026، وشجرة كريسماس بصورنا." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+
+  <!-- Google Fonts: Arabic + Romantic English script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Snow & Stars Canvas -->
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
+  <!-- Fireworks & Hearts Overlay Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control -->
+  <button
+    id="musicToggle"
+    class="music-pill"
+    type="button"
+    aria-label="تشغيل أو إيقاف موسيقى الكريسماس"
+    aria-pressed="false"
+  >
+    <span class="music-bars" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </span>
+    <span class="music-text" id="musicLabel">شغّلي الموسيقى</span>
+  </button>
+
+  <!-- =========================================================
+       1) OPENING SECTION — ENVELOPE + SNOWMAN + LOVE LETTER
+       ========================================================= -->
+  <section id="hero" class="hero-section">
+    <div class="twinkle-garland" aria-hidden="true">
+      <span class="bulb b1"></span>
+      <span class="bulb b2"></span>
+      <span class="bulb b3"></span>
+      <span class="bulb b4"></span>
+      <span class="bulb b5"></span>
+      <span class="bulb b6"></span>
+      <span class="bulb b7"></span>
+      <span class="bulb b8"></span>
+      <span class="bulb b9"></span>
+      <span class="bulb b10"></span>
+    </div>
+
+    <div class="hero-inner">
+      <div class="hero-badge" id="envBadge" hidden></div>
+      <h1 class="hero-title">
+        <span class="script-en">Merry Christmas</span>
+        <span class="hero-ar" id="heroSubName" dir="ltr">to my shamshomty</span>
+      </h1>
+
+      <!-- Envelope Stage -->
+      <div class="envelope-stage" id="envelopeStage">
+        <!-- Cute Snowman sitting on top of the envelope -->
+        <button
+          type="button"
+          class="snowman-mascot"
+          id="snowmanBtn"
+          aria-label="رجل الثلج الكريسماس"
+          title="اضغطي عليا ⛄"
+        >
+          <span class="snowman-bubble" id="snowmanBubble">كل سنة وإنتِ طيبة يا قمر ⛄</span>
+          <svg class="snowman-svg" viewBox="0 0 180 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رجل ثلج يرتدي قبعة بابا نويل">
+            <defs>
+              <radialGradient id="snowBody" cx="38%" cy="32%" r="70%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="70%" stop-color="#eef4f9" />
+                <stop offset="100%" stop-color="#cbdce9" />
+              </radialGradient>
+              <linearGradient id="santaRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#d63a49" />
+                <stop offset="100%" stop-color="#8b1725" />
+              </linearGradient>
+              <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#05110f" flood-opacity="0.35" />
+              </filter>
+            </defs>
+
+            <g filter="url(#softGlow)">
+              <!-- Arms (twigs) -->
+              <path d="M52 126 L20 105 M20 105 L14 96 M20 105 L12 110" stroke="#6c4427" stroke-width="4.5" stroke-linecap="round" fill="none" />
+              <g class="snowman-arm-wave">
+                <path d="M128 126 L160 98 M160 98 L166 88 M160 98 L170 101" stroke="#6c4427" stroke-width="4.5" stroke-linecap="round" fill="none" />
+              </g>
+
+              <!-- Lower body -->
+              <ellipse cx="90" cy="144" rx="46" ry="38" fill="url(#snowBody)" />
+              <!-- Buttons -->
+              <circle cx="90" cy="133" r="4.5" fill="#2c2a29" />
+              <circle cx="90" cy="149" r="4.5" fill="#2c2a29" />
+              <circle cx="90" cy="165" r="4.2" fill="#2c2a29" />
+
+              <!-- Head -->
+              <circle cx="90" cy="86" r="34" fill="url(#snowBody)" />
+
+              <!-- Scarf -->
+              <path d="M58 110 Q90 124 122 110 Q125 120 120 125 Q90 137 60 125 Q55 119 58 110 Z" fill="url(#santaRed)" />
+              <path d="M108 120 L118 152 Q108 156 101 151 L96 123 Z" fill="url(#santaRed)" />
+              <path d="M101 144 L115 141" stroke="#f7d58b" stroke-width="3" stroke-linecap="round" />
+
+              <!-- Face -->
+              <circle cx="78" cy="81" r="4.2" fill="#1e2426" />
+              <circle cx="102" cy="81" r="4.2" fill="#1e2426" />
+              <circle cx="79.5" cy="79.5" r="1.4" fill="#ffffff" />
+              <circle cx="103.5" cy="79.5" r="1.4" fill="#ffffff" />
+              <!-- Rosy cheeks -->
+              <ellipse cx="69" cy="91" rx="6.5" ry="4" fill="#f49aa5" opacity="0.72" />
+              <ellipse cx="111" cy="91" rx="6.5" ry="4" fill="#f49aa5" opacity="0.72" />
+              <!-- Carrot nose -->
+              <path d="M89 87 L107 92 L89 96 Z" fill="#f27d2d" stroke="#d16019" stroke-width="0.8" />
+              <!-- Cute smile -->
+              <path d="M77 101 Q90 110 103 101" stroke="#2c2a29" stroke-width="2.6" stroke-linecap="round" fill="none" />
+
+              <!-- Santa Hat -->
+              <path d="M58 63 Q75 18 118 28 Q138 33 142 54 Q124 44 108 51 Q90 57 58 63 Z" fill="url(#santaRed)" />
+              <rect x="53" y="56" width="74" height="15" rx="7.5" fill="#fffaf2" transform="rotate(-6 90 63)" />
+              <circle cx="144" cy="57" r="9.5" fill="#fffaf2" />
+            </g>
+          </svg>
+        </button>
+
+        <!-- 3D Envelope -->
+        <div
+          class="envelope-wrapper"
+          id="envelopeWrapper"
+          role="button"
+          tabindex="0"
+          aria-label="افتحي جواب الكريسماس"
+          aria-expanded="false"
+        >
+          <div class="envelope-shadow"></div>
+          <div class="envelope-back"></div>
+
+          <!-- Sliding Love Letter Preview inside envelope -->
+          <div class="envelope-letter-peek">
+            <div class="peek-line title"></div>
+            <div class="peek-line"></div>
+            <div class="peek-line short"></div>
+            <span class="peek-heart">❤</span>
+          </div>
+
+          <!-- Envelope side & bottom folds -->
+          <div class="envelope-front-left"></div>
+          <div class="envelope-front-right"></div>
+          <div class="envelope-front-bottom">
+            <span class="env-stamp" id="envStamp">2026 • 2027</span>
+          </div>
+
+          <!-- Top Flap -->
+          <div class="envelope-flap" id="envelopeFlap"></div>
+
+          <!-- Wax Seal -->
+          <div class="wax-seal" id="waxSeal" aria-hidden="true">
+            <span class="seal-icon">❤</span>
+          </div>
+        </div>
+
+        <p class="envelope-hint" id="envHint">اضغطي على الظرف عشان تفتحيه 💌</p>
+        <button type="button" class="btn-primary open-letter-btn" id="openLetterBtn">
+          افتحي الجواب
+        </button>
+      </div>
+
+      <!-- Full Opened Love Letter Card -->
+      <article class="letter-card" id="letterCard" aria-hidden="true">
+        <div class="letter-corner tl" aria-hidden="true">✦</div>
+        <div class="letter-corner tr" aria-hidden="true">✦</div>
+        <div class="letter-corner bl" aria-hidden="true">✦</div>
+        <div class="letter-corner br" aria-hidden="true">✦</div>
+
+        <header class="letter-header">
+          <div class="letter-holly" aria-hidden="true">🎄 ✦ 🎄</div>
+          <p class="letter-date" id="letterDate"></p>
+          <h2 class="letter-greeting" id="letterGreeting"></h2>
+        </header>
+
+        <div class="letter-body" id="letterBody"></div>
+
+        <footer class="letter-footer">
+          <p class="letter-closing" id="letterClosing"></p>
+          <p class="letter-signature" id="letterSignature"></p>
+          <div class="letter-actions">
+            <a href="#memories" class="btn-primary" id="letterCta">تعالي نشوف ذكرياتنا ✨</a>
+            <button type="button" class="btn-ghost" id="closeLetterBtn">اقفلي الظرف تاني</button>
+          </div>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <!-- Subtle Festive Divider -->
+  <div class="section-divider" aria-hidden="true">
+    <span></span><i>❄</i><span></span>
+  </div>
+
+  <!-- =========================================================
+       2) 2026 MEMORIES TIMELINE
+       ========================================================= -->
+  <section id="memories" class="memories-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow" id="memoriesEyebrow">ذكرياتنا في 2026</span>
+        <h2 id="memoriesTitle">أجمل لحظات السنة اللي فاتت</h2>
+        <p id="memoriesSubtitle"></p>
+      </div>
+
+      <div class="timeline" id="memoriesTimeline"></div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true">
+    <span></span><i>✦</i><span></span>
+  </div>
+
+  <!-- =========================================================
+       3) INTERACTIVE CHRISTMAS TREE
+       ========================================================= -->
+  <section id="tree" class="tree-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow" id="treeEyebrow">شجرتنا سوا</span>
+        <h2 id="treeTitle">علّقي صورنا على الشجرة 🎄</h2>
+        <p id="treeSubtitle"></p>
+      </div>
+
+      <div class="tree-layout">
+        <!-- Interactive Tree Canvas -->
+        <div class="tree-stage" id="treeStage">
+          <div class="tree-halo" aria-hidden="true"></div>
+          <div class="tree-status-pill" id="treeStatusPill">اتعلق <strong id="hungCount">0</strong> من <strong id="totalCount">8</strong></div>
+
+          <!-- SVG Christmas Tree -->
+          <div class="tree-svg-wrap" id="treeSvgWrap">
+            <svg class="tree-svg" viewBox="0 0 420 530" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شجرة الكريسماس">
+              <defs>
+                <linearGradient id="pine1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#2c7a56" />
+                  <stop offset="100%" stop-color="#113c2a" />
+                </linearGradient>
+                <linearGradient id="pine2" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#246c4c" />
+                  <stop offset="100%" stop-color="#0d2f21" />
+                </linearGradient>
+                <linearGradient id="pine3" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#1e5c40" />
+                  <stop offset="100%" stop-color="#092218" />
+                </linearGradient>
+                <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4e2e18" />
+                  <stop offset="50%" stop-color="#764927" />
+                  <stop offset="100%" stop-color="#3c2211" />
+                </linearGradient>
+                <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#fff7c2" />
+                  <stop offset="55%" stop-color="#f3c458" />
+                  <stop offset="100%" stop-color="#c98e25" />
+                </radialGradient>
+                <linearGradient id="goldRibbon" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e6b963" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#ffe7a3" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#e6b963" stop-opacity="0.2" />
+                </linearGradient>
+                <filter id="treeShadow" x="-15%" y="-10%" width="130%" height="130%">
+                  <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#030a09" flood-opacity="0.55" />
+                </filter>
+              </defs>
+
+              <!-- Snowy ground shadow -->
+              <ellipse cx="210" cy="492" rx="158" ry="22" fill="#e8f3f8" opacity="0.16" />
+              <ellipse cx="210" cy="494" rx="122" ry="13" fill="#04100d" opacity="0.45" />
+
+              <!-- Tree Trunk -->
+              <rect x="184" y="425" width="52" height="62" rx="6" fill="url(#trunkGrad)" />
+
+              <!-- Pine Layers -->
+              <g filter="url(#treeShadow)">
+                <!-- Layer 4 (Bottom) -->
+                <path d="M210 250 L44 434 Q108 456 210 442 Q312 456 376 434 Z" fill="url(#pine3)" />
+                <!-- Layer 3 -->
+                <path d="M210 175 L74 342 Q132 362 210 350 Q288 362 346 342 Z" fill="url(#pine2)" />
+                <!-- Layer 2 -->
+                <path d="M210 108 L108 248 Q154 264 210 254 Q266 264 312 248 Z" fill="url(#pine1)" />
+                <!-- Layer 1 (Top) -->
+                <path d="M210 52 L144 162 Q178 175 210 167 Q242 175 276 162 Z" fill="url(#pine1)" />
+              </g>
+
+              <!-- Soft Snow Tips on Branches -->
+              <path d="M144 162 Q158 168 170 161" stroke="#eef6fa" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45" />
+              <path d="M250 161 Q262 168 276 162" stroke="#eef6fa" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.45" />
+              <path d="M108 248 Q128 256 146 247" stroke="#eef6fa" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.42" />
+              <path d="M276 247 Q294 256 312 248" stroke="#eef6fa" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.42" />
+              <path d="M74 342 Q100 352 126 342" stroke="#eef6fa" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.38" />
+              <path d="M294 342 Q320 352 346 342" stroke="#eef6fa" stroke-width="5" stroke-linecap="round" fill="none" opacity="0.38" />
+
+              <!-- Golden Garlands -->
+              <path d="M158 158 Q210 198 262 158" stroke="url(#goldRibbon)" stroke-width="3.2" fill="none" stroke-dasharray="6 4" />
+              <path d="M122 246 Q210 296 298 246" stroke="url(#goldRibbon)" stroke-width="3.5" fill="none" stroke-dasharray="7 4" />
+              <path d="M88 338 Q210 398 332 338" stroke="url(#goldRibbon)" stroke-width="3.8" fill="none" stroke-dasharray="8 5" />
+              <path d="M62 426 Q210 470 358 426" stroke="url(#goldRibbon)" stroke-width="3.4" fill="none" stroke-dasharray="8 5" opacity="0.85" />
+
+              <!-- Twinkling Fairy Lights -->
+              <g class="tree-lights">
+                <circle class="tlight tl-gold" cx="182" cy="136" r="4.8" />
+                <circle class="tlight tl-red" cx="238" cy="148" r="4.8" />
+                <circle class="tlight tl-warm" cx="204" cy="176" r="4.5" />
+                <circle class="tlight tl-gold" cx="152" cy="212" r="5" />
+                <circle class="tlight tl-rose" cx="270" cy="218" r="5" />
+                <circle class="tlight tl-warm" cx="212" cy="236" r="4.8" />
+                <circle class="tlight tl-red" cx="118" cy="296" r="5.2" />
+                <circle class="tlight tl-gold" cx="176" cy="316" r="5" />
+                <circle class="tlight tl-warm" cx="248" cy="306" r="5" />
+                <circle class="tlight tl-rose" cx="304" cy="322" r="5.2" />
+                <circle class="tlight tl-gold" cx="96" cy="388" r="5.5" />
+                <circle class="tlight tl-warm" cx="158" cy="408" r="5.2" />
+                <circle class="tlight tl-red" cx="222" cy="396" r="5.2" />
+                <circle class="tlight tl-gold" cx="286" cy="414" r="5.2" />
+                <circle class="tlight tl-rose" cx="338" cy="396" r="5.5" />
+              </g>
+
+              <!-- Gift Boxes under tree -->
+              <g>
+                <!-- Left red gift -->
+                <rect x="92" y="452" width="52" height="38" rx="4" fill="#9c2231" />
+                <rect x="113" y="452" width="10" height="38" fill="#f3c458" />
+                <rect x="90" y="448" width="56" height="10" rx="3" fill="#ba2e3f" />
+                <path d="M118 448 Q108 434 102 444 Q112 448 118 448 Z" fill="#f3c458" />
+                <path d="M118 448 Q128 434 134 444 Q124 448 118 448 Z" fill="#f3c458" />
+                <!-- Center cream gift -->
+                <rect x="148" y="464" width="42" height="28" rx="4" fill="#f7e6ce" />
+                <rect x="165" y="464" width="8" height="28" fill="#c73545" />
+                <!-- Right green/gold gift -->
+                <rect x="268" y="448" width="56" height="42" rx="4" fill="#215e46" />
+                <rect x="291" y="448" width="10" height="42" fill="#f3c458" />
+                <rect x="266" y="444" width="60" height="10" rx="3" fill="#2c7557" />
+                <path d="M296 444 Q285 428 279 440 Q290 444 296 444 Z" fill="#f3c458" />
+                <path d="M296 444 Q307 428 313 440 Q302 444 296 444 Z" fill="#f3c458" />
+              </g>
+
+              <!-- Golden Top Star (Clickable Easter Egg) -->
+              <g id="treeStarBtn" class="tree-star" transform="translate(210, 44)" role="button" tabindex="0" aria-label="نجمة الشجرة">
+                <g class="tree-star-inner">
+                  <circle r="30" fill="#ffd970" opacity="0.22" class="star-aura" />
+                  <path
+                    d="M0,-27 L7.5,-9 L26,-8 L11.5,4.5 L16.2,23 L0,12.5 L-16.2,23 L-11.5,4.5 L-26,-8 L-7.5,-9 Z"
+                    fill="url(#starGlow)"
+                    stroke="#fff4c4"
+                    stroke-width="1.4"
+                  />
+                </g>
+              </g>
+            </svg>
+
+            <!-- Dynamic Ornament Drop Spots + Hung Photos Overlay -->
+            <div class="ornament-layer" id="ornamentLayer" aria-label="أماكن تعليق الصور على الشجرة"></div>
+          </div>
+
+          <div class="tree-complete-banner" id="treeCompleteBanner" role="status" aria-live="polite"></div>
+        </div>
+
+        <!-- Photo Tray -->
+        <aside class="photo-tray-panel">
+          <div class="tray-header">
+            <h3>صورنا الجاهزة للتعليق</h3>
+            <p>اضغطي على أي صورة (أو اسحبيها) وهتتعلق وتصغر كزينة على الشجرة ✨</p>
+          </div>
+          <div class="photo-tray" id="photoTray"></div>
+          <div class="tray-actions">
+            <button type="button" class="btn-primary" id="hangAllBtn">علّقي الكل مرة واحدة ✨</button>
+            <button type="button" class="btn-ghost" id="resetTreeBtn">رجّعيهم تحت</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true">
+    <span></span><i>❤</i><span></span>
+  </div>
+
+  <!-- =========================================================
+       4) 2027 PROMISES FLIP CARDS
+       ========================================================= -->
+  <section id="promises" class="promises-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow" id="promisesEyebrow">وعود 2027</span>
+        <h2 id="promisesTitle">حاجات أوعدك بيها في السنة الجديدة</h2>
+        <p id="promisesSubtitle">اضغطي على كل كارت عشان تقلبيه ✨</p>
+      </div>
+
+      <div class="promises-grid" id="promisesGrid"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5) FINALE — STAY WITH ME IN 2027
+       ========================================================= -->
+  <section id="finale" class="finale-section">
+    <div class="container finale-inner reveal">
+      <div class="year-transition" aria-label="من 2026 إلى 2027">
+        <span class="yr old">2026</span>
+        <span class="yr-arrow">✦</span>
+        <span class="yr new">2027</span>
+      </div>
+
+      <h2 class="finale-en" id="finaleEn">Stay With Me in 2027</h2>
+      <p class="finale-ar" id="finaleAr">كل سنة وإحنا مع بعض</p>
+      <p class="finale-subtext" id="finaleSubtext"></p>
+
+      <!-- Live Countdown -->
+      <div class="countdown-box" id="countdownBox" aria-live="polite">
+        <div class="cd-item"><span id="cdDays">00</span><small>يوم</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdHours">00</span><small>ساعة</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdMinutes">00</span><small>دقيقة</small></div>
+        <div class="cd-sep">:</div>
+        <div class="cd-item"><span id="cdSeconds">00</span><small>ثانية</small></div>
+      </div>
+
+      <div class="finale-actions">
+        <button type="button" class="btn-primary btn-glow" id="fireworksBtn">
+          اضغطي للتهنئة والألعاب النارية 🎆
+        </button>
+        <button type="button" class="btn-ghost" id="sendHeartBtn">
+          ابعتيلي قلب ❤️ <span id="heartCounter" class="heart-count">0</span>
+        </button>
+      </div>
+
+      <a href="#hero" class="replay-link" id="replayEnvelopeLink">افتحي الجواب تاني 💌</a>
+    </div>
+
+    <footer class="site-footer" id="siteFooter"></footer>
+  </section>
+
+  <!-- Photo / Memory Lightbox Modal -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="إغلاق">×</button>
+      <div class="lightbox-image-wrap">
+        <img id="lightboxImg" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <span class="lightbox-date" id="lightboxDate"></span>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxCaption"></p>
+        <button type="button" class="btn-ghost lightbox-unhang" id="lightboxUnhangBtn" hidden>
+          شيلي الصورة من الشجرة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast message for easter eggs & tips -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
